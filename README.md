@@ -28,39 +28,39 @@ Bienvenue sur la documentation de l'API GMS, votre partenaire logistique fiable[
 
 ### Livres (Books)
 
-| Endpoint                       | Méthode  | Données Requises (Body)                                                                                | Corps de Réponse Attendu                 | Description                                                 |
-| ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------- |
-| `/api/books`                   | `POST`   | `{publishedDate, pages, genre, status, numberOfCopies, used_id }`                                      | `${id,...}`                              | Créer un nouveau livr.                                      |
-| `/api/books`                   | `GET`    | Aucune                                                                                                 | `[ { id, genre, status, ...}]`           | Lister tous les livre.                                      |
-| `/api/books/{id}`              | `GET`    | Aucune                                                                                                 | `{ id, genre, status, ... }`             | Obtenir un livre par ID.                                    |
-| `/api/books/{id}`              | `PUT`    | `{genre?, pages?, status?, numberOfCopies? }`                                                          | `{ id, updated fields }`                 | Modifier les détails d'un livre.                            |
-| `/api/books/{id}`              | `DELETE` | Aucune                                                                                                 | `{ message: "Livre supprimé" }`          | Supprimer un livre.                                         |
-| `/api/books/available`         | `GET`    | Aucune                                                                                                 | `[{id, title, status: "available"}]`     | Lister les livres disponibles.                              |
-| `/api/books/borrowed`          | `GET`    | Aucune                                                                                                 | `[{id, title, status: "borrowed"}]`      | Lister les livres empruntés.                                |
-| `/api/books/unavailable`       | `GET`    | Aucune                                                                                                 | `[ { id, title, status: "unavailable"}]` | Lister les livres non disponibles.                          |
-| `/api/users/{id}/books`        | `GET`    | Aucune                                                                                                 | `[{book_id, status, transaction_id}]`    | Lister les livres empruntés ou réservés par un utilisateur. |
-| `/api/books/{id}/availability` | `GET`    | Aucune `{ id, numberOfCopies, status, isAvailable: true/false }` Vérifier la disponibilité d'un livre. |
+| Endpoint                       | Méthode  | Données Requises (Body)                                           | Corps de Réponse Attendu                                  | Description                                                 |
+| ------------------------------ | -------- | ----------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| `/api/books`                   | `POST`   | `{publishedDate, pages, genre, status, numberOfCopies, used_id }` | `${id,...}`                                               | Créer un nouveau livr.                                      |
+| `/api/books`                   | `GET`    | Aucune                                                            | `[ { id, genre, status, ...}]`                            | Lister tous les livre.                                      |
+| `/api/books/{id}`              | `GET`    | Aucune                                                            | `{ id, genre, status, ... }`                              | Obtenir un livre par ID.                                    |
+| `/api/books/{id}`              | `PUT`    | `{genre?, pages?, status?, numberOfCopies? }`                     | `{ id, updated fields }`                                  | Modifier les détails d'un livre.                            |
+| `/api/books/{id}`              | `DELETE` | Aucune                                                            | `{ message: "Livre supprimé" }`                           | Supprimer un livre.                                         |
+| `/api/books/available`         | `GET`    | Aucune                                                            | `[{id, title, status: "available"}]`                      | Lister les livres disponibles.                              |
+| `/api/books/borrowed`          | `GET`    | Aucune                                                            | `[{id, title, status: "borrowed"}]`                       | Lister les livres empruntés.                                |
+| `/api/books/unavailable`       | `GET`    | Aucune                                                            | `[ { id, title, status: "unavailable"}]`                  | Lister les livres non disponibles.                          |
+| `/api/users/{id}/books`        | `GET`    | Aucune                                                            | `[{book_id, status, transaction_id}]`                     | Lister les livres empruntés ou réservés par un utilisateur. |
+| `/api/books/{id}/availability` | `GET`    | Aucune                                                            | `{ id, numberOfCopies, status, isAvailable: true/false }` | Vérifier la disponibilité d'un livre.                       |
 
 ---
 
 ### Transactions
 
-| Endpoint                            | Méthode  | Données Requises (Body)                                                                                                             | Corps de Réponse Attendu                  | Description                     |
-| ----------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------- |
-| `/api/transactions`                 | `POST`   | `{bookedDate, returned Date?, numberOfCopies, comment?, status, used_id, book_id, booked_to_id}`                                    | `{ id, ...}`                              | Créer une nouvelle transaction. |
-| `/api/transactions`                 | `GET`    | Aucune                                                                                                                              | `[ { id, book_id, used_id, status, ...}]` | Lister toutes les transactions. |
-| `/api/transactions/{id}`            | `GET`    | Aucune                                                                                                                              | `{ id, book_id, used_id, status, ... }`   | Obtenir une transaction par ID. |
-| `/api/transactions/{id}`            | `PUT`    | `{returnedDate?, status?, comment?}` `{ id, updated fields }` Modifier une transaction.                                             |
-| `/api/transactions/{id}`            | `DELETE` | Aucune `{ message: "Transaction supprimée" }` Supprimer une transaction.                                                            |
-| `/api/users/{id}/transactions`      | `GET`    | Aucune `[{ id, book_id, status}]` Lister toutes les transactions d'un utilisateur.                                                  |
-| `/api/books/{id}/transactions`      | `GET`    | Aucune `[ { id, used_id, bookedDate}]` Lister toutes les transactions liées à un livre.                                             |
-| `/api/transactions/status/{status}` | `GET`    | Aucune `[{ id, book_id, status } ]` Filtrer les transactions par statut (ongoing, returned, lost).                                  |
-| `/api/transactions/return`          | `POST`   | `{transactionld, returned Date }` `{ message: "Livre retourné avec succès", transaction }` Marquer une transaction comme retournée. |
+| Endpoint                            | Méthode  | Données Requises (Body)                                                                          | Corps de Réponse Attendu                                 | Description                                                    |
+| ----------------------------------- | -------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | -------------------------------------------------------------- |
+| `/api/transactions`                 | `POST`   | `{bookedDate, returned Date?, numberOfCopies, comment?, status, used_id, book_id, booked_to_id}` | `{ id, ...}`                                             | Créer une nouvelle transaction.                                |
+| `/api/transactions`                 | `GET`    | Aucune                                                                                           | `[ { id, book_id, used_id, status, ...}]`                | Lister toutes les transactions.                                |
+| `/api/transactions/{id}`            | `GET`    | Aucune                                                                                           | `{ id, book_id, used_id, status, ... }`                  | Obtenir une transaction par ID.                                |
+| `/api/transactions/{id}`            | `PUT`    | `{returnedDate?, status?, comment?}`                                                             | `{ id, updated fields }`                                 | Modifier une transaction.                                      |
+| `/api/transactions/{id}`            | `DELETE` | Aucune                                                                                           | `{ message: "Transaction supprimée" }`                   | Supprimer une transaction.                                     |
+| `/api/users/{id}/transactions`      | `GET`    | Aucune                                                                                           | `[{ id, book_id, status}]`                               | Lister toutes les transactions d'un utilisateur.               |
+| `/api/books/{id}/transactions`      | `GET`    | Aucune                                                                                           | `[ { id, used_id, bookedDate}]`                          | Lister toutes les transactions liées à un livre.               |
+| `/api/transactions/status/{status}` | `GET`    | Aucune                                                                                           | `[{ id, book_id, status } ]`                             | Filtrer les transactions par statut (ongoing, returned, lost). |
+| `/api/transactions/return`          | `POST`   | `{transactionld, returned Date }`                                                                | `{ message: "Livre retourné avec succès", transaction }` | Marquer une transaction comme retournée.                       |
 
 ---
 
 ### Rôles (Roles)
 
-| Endpoint     | Méthode | Données Requises (Body)                                              | Corps de Réponse Attendu | Description |
-| ------------ | ------- | -------------------------------------------------------------------- | ------------------------ | ----------- |
-| `/api/roles` | `GET`   | Aucune `[ "admin", "premium", "lite"]` Lister les rôles disponibles. |
+| Endpoint     | Méthode | Données Requises (Body) | Corps de Réponse Attendu        | Description                   |
+| ------------ | ------- | ----------------------- | ------------------------------- | ----------------------------- |
+| `/api/roles` | `GET`   | Aucune                  | `[ "admin", "premium", "lite"]` | Lister les rôles disponibles. |
